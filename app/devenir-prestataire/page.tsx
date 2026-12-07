@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata, SITE_URL } from "@/lib/seo";
 import Link from "next/link";
-import { Check, X, Smartphone, Share2, FileCheck, ChevronDown } from "lucide-react";
+import { Check, Smartphone, Share2, FileCheck, ChevronDown } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CalendlyButton from "@/components/CalendlyButton";
@@ -20,10 +20,10 @@ export const metadata: Metadata = pageMetadata({
 
 const CTA_HREF = "/creer?type=pro";
 
-// Catégories de prestataires ciblées (Bloc "Pour quels prestataires ?").
-// Texte seul, volontairement SANS lien : aucune page catégorie générique
-// (sans ville) n'existe encore sur le site — seules les combinaisons
-// ville × catégorie existent (/prestataires/ville/[ville]/[categorie]).
+// Catégories de prestataires ciblées — chips sous le CTA du hero. Texte
+// seul, volontairement SANS lien : aucune page catégorie générique (sans
+// ville) n'existe encore sur le site — seules les combinaisons ville ×
+// catégorie existent (/prestataires/ville/[ville]/[categorie]).
 const targetCategories = [
   "Traiteurs",
   "DJ et animateurs",
@@ -53,17 +53,20 @@ const steps = [
   },
 ];
 
-// Tableau comparatif (Bloc "Pourquoi créer votre page sur Misstice ?") —
-// sobre, sans nom de concurrent.
-const comparisonRows = [
-  "Page pro avec prestations et tarifs",
+// 4 avantages courts, au-dessus des cartes de prix — reprennent les mêmes
+// points que l'ancien tableau comparatif "Réseaux sociaux seuls / Misstice"
+// (retiré : ses lignes sont déjà dans les cartes de prix ci-dessous).
+const advantages = [
+  "Aucun abonnement obligatoire",
   "Devis en ligne",
   "Paiement sécurisé par séquestre",
   "Agenda de disponibilités",
 ];
 
-// FAQ publiée : 5 questions existantes + 2 nouvelles (Instagram, Gratuit vs
-// Pack Pro). Reprises à l'identique dans le JSON-LD FAQPage ci-dessous.
+// FAQ publiée : 5 questions d'origine (la dernière enrichie de la phrase sur
+// les séminaires/soirées d'entreprise, reprise de l'ancien bloc "Pour quels
+// prestataires ?") + 2 nouvelles (Instagram, Gratuit vs Pack Pro). Reprises
+// à l'identique dans le JSON-LD FAQPage ci-dessous.
 const faqs = [
   {
     q: "Combien ça coûte de s'inscrire ?",
@@ -83,7 +86,7 @@ const faqs = [
   },
   {
     q: "Puis-je m'inscrire pour plusieurs types d'événements à la fois ?",
-    a: "Oui. Vous choisissez librement les types d'événements que vous couvrez (mariage, anniversaire, baptême, gala, baby shower…) et vous pouvez modifier cette liste à tout moment depuis votre profil.",
+    a: "Oui. Vous choisissez librement les types d'événements que vous couvrez (mariage, anniversaire, baptême, gala, baby shower…) et vous pouvez modifier cette liste à tout moment depuis votre profil. Vous travaillez aussi pour des séminaires ou des soirées d'entreprise ? Indiquez-le sur votre page : vous pouvez cibler plusieurs types d'événements à la fois.",
   },
   {
     q: "Puis-je partager ma page sur Instagram ?",
@@ -135,8 +138,8 @@ export default async function DevenirPrestatairePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <main className="bg-cream">
-        {/* ── Bloc 1 : premier écran — titre + bouton, visuels en fond ── */}
-        <section className="grain relative overflow-hidden bg-cream pb-10 pt-6 sm:pb-14 sm:pt-8">
+        {/* ── Bloc 1 : hero + métiers ciblés ── */}
+        <section className="grain relative overflow-hidden bg-cream pb-8 pt-6 sm:pb-10 sm:pt-8">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -left-32 -top-32 h-80 w-80 rounded-full bg-violet/20 blur-[90px]"
@@ -147,24 +150,22 @@ export default async function DevenirPrestatairePage() {
           />
           <CircularCarousel variant="background" />
 
-          <div className="relative mx-auto max-w-2xl px-5 text-center sm:px-8">
+          <div className="relative mx-auto max-w-5xl px-5 text-center sm:px-8">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-violet/20 bg-white/80 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-violet backdrop-blur-sm">
               Espace prestataires · Phase pilote
             </span>
-            <h1 className="mt-4 font-hero text-hero font-bold leading-[1.05] tracking-tight text-plum">
+            <h1 className="mt-4 font-hero text-[clamp(2rem,4.2vw,4.5rem)] font-bold leading-[1.1] tracking-tight text-plum">
               Créez votre <span className="text-violet">page pro</span>
-              <span className="mt-2 block font-display text-xl font-semibold normal-case tracking-normal text-slate sm:text-2xl">
+              <span className="mt-1.5 block font-display text-lg font-semibold normal-case tracking-normal text-slate sm:text-xl">
                 de prestataire événementiel
               </span>
             </h1>
-            <p className="mx-auto mt-5 max-w-md text-base leading-relaxed text-slate sm:text-[17px]">
-              Une seule page, personnalisable et à partager partout. Misstice
-              aide les prestataires événementiels — traiteurs, DJ,
-              photographes, décorateurs, pâtissiers, maquilleuses — à trouver
-              des clients qui organisent mariages, anniversaires, baptêmes,
-              galas et baby showers.
+            <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-slate sm:text-[17px]">
+              Une seule page, personnalisable et à partager partout, pour
+              trouver des clients qui organisent mariages, anniversaires,
+              baptêmes, galas et baby showers.
             </p>
-            <div className="mt-7 flex flex-col items-center gap-3">
+            <div className="mt-6 flex flex-col items-center gap-3">
               <Link
                 href={CTA_HREF}
                 className="inline-flex items-center justify-center rounded-full bg-ink px-8 py-4 text-base font-semibold text-cream shadow-lg shadow-ink/20 transition-transform hover:-translate-y-0.5"
@@ -176,13 +177,29 @@ export default async function DevenirPrestatairePage() {
               </p>
             </div>
 
+            {/* Métiers ciblés — anciennement une section à part, ramenée ici
+                sous le CTA, en ligne compacte (scroll horizontal mobile). */}
+            <h2 className="mt-7 text-xs font-medium uppercase tracking-[0.1em] text-slate">
+              Pour quels prestataires ?
+            </h2>
+            <ul className="mt-3 flex flex-nowrap justify-start gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:justify-center sm:overflow-visible">
+              {targetCategories.map((c) => (
+                <li
+                  key={c}
+                  className="shrink-0 whitespace-nowrap rounded-full border border-black/5 bg-cream px-3.5 py-1.5 text-xs font-medium text-plum sm:text-sm"
+                >
+                  {c}
+                </li>
+              ))}
+            </ul>
+
             {/* Sous-navigation de la page (descend vers les sections). */}
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <a
                 href="#fonctionnalites"
                 className="rounded-full border border-plum/15 bg-white/70 px-4 py-2 text-xs font-semibold text-plum backdrop-blur-sm transition-colors hover:bg-white"
               >
-                Fonctionnalités
+                Tarifs
               </a>
               <CalendlyButton
                 label="Réserver un appel plutôt"
@@ -192,64 +209,34 @@ export default async function DevenirPrestatairePage() {
           </div>
         </section>
 
-        {/* ── Bloc : Pour quels prestataires ? ── */}
-        <section id="fonctionnalites" className="scroll-mt-24 bg-white py-14">
-          <div className="mx-auto max-w-content px-page">
-            <div className="mx-auto max-w-2xl text-center">
-              <h2 className="font-display text-2xl font-semibold tracking-tight text-plum sm:text-3xl">
-                Pour quels prestataires ?
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-slate">
-                Misstice s&apos;adresse à tous les professionnels de
-                l&apos;événementiel qui travaillent pour des particuliers :
-              </p>
-              <ul className="mt-6 flex flex-wrap justify-center gap-2">
-                {targetCategories.map((c) => (
-                  <li
-                    key={c}
-                    className="rounded-full border border-black/5 bg-cream px-4 py-2 text-sm font-medium text-plum"
-                  >
-                    {c}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-6 text-base leading-relaxed text-slate">
-                Vous travaillez aussi pour des séminaires ou des soirées
-                d&apos;entreprise ? Indiquez-le sur votre page : vous pouvez
-                cibler plusieurs types d&apos;événements à la fois.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* ── Bloc : Comment ça marche ? ── */}
-        <section className="bg-cream py-14">
+        {/* ── Bloc 2 : Comment ça marche ? — bande compacte, 3 étapes en
+             ligne (empilées sur mobile), lien discret au lieu d'un bouton. ── */}
+        <section className="bg-white py-8">
           <div className="mx-auto max-w-content px-page">
             <h2 className="text-center font-display text-2xl font-semibold tracking-tight text-plum sm:text-3xl">
               Comment ça marche ?
             </h2>
-            <div className="mt-8 grid gap-4 sm:grid-cols-3">
-              {steps.map((s) => (
-                <div
-                  key={s.title}
-                  className="rounded-2xl border border-black/5 bg-white p-6"
-                >
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-soft text-violet">
-                    <s.icon size={18} strokeWidth={1.75} />
-                  </span>
-                  <h3 className="mt-4 font-display text-base font-semibold text-plum">
-                    {s.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate">
-                    {s.text}
-                  </p>
-                </div>
-              ))}
-            </div>
-            <div className="mt-8 text-center">
+            <div className="mt-6 flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-6">
+              <div className="flex flex-1 flex-col gap-5 sm:flex-row sm:gap-6">
+                {steps.map((s) => (
+                  <div key={s.title} className="flex items-start gap-3 sm:flex-1">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-violet-soft text-violet">
+                      <s.icon size={16} strokeWidth={1.75} />
+                    </span>
+                    <div>
+                      <h3 className="font-display text-sm font-semibold text-plum">
+                        {s.title}
+                      </h3>
+                      <p className="mt-1 text-sm leading-snug text-slate">
+                        {s.text}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
               <Link
                 href={CTA_HREF}
-                className="inline-flex items-center justify-center rounded-full bg-ink px-7 py-3.5 text-sm font-semibold text-cream shadow-lg shadow-ink/20 transition-transform hover:-translate-y-0.5"
+                className="shrink-0 whitespace-nowrap text-sm font-semibold text-violet underline decoration-violet/30 underline-offset-4 hover:text-violet-dark sm:self-center"
               >
                 Créer ma page en 10 minutes →
               </Link>
@@ -257,71 +244,23 @@ export default async function DevenirPrestatairePage() {
           </div>
         </section>
 
-        {/* ── Bloc : Pourquoi créer votre page sur Misstice ? ── */}
-        <section className="bg-white py-14">
-          <div className="mx-auto max-w-content px-page">
-            <h2 className="text-center font-display text-2xl font-semibold tracking-tight text-plum sm:text-3xl">
-              Pourquoi créer votre page sur Misstice ?
-            </h2>
-            <div className="mx-auto mt-8 max-w-2xl overflow-x-auto">
-              <table className="w-full min-w-[480px] border-collapse overflow-hidden rounded-2xl text-sm">
-                <caption className="sr-only">
-                  Comparaison entre une présence uniquement sur les réseaux
-                  sociaux et une page pro Misstice
-                </caption>
-                <thead>
-                  <tr className="bg-cream text-plum">
-                    <th scope="col" className="p-4 text-left font-semibold" />
-                    <th scope="col" className="p-4 text-center font-semibold">
-                      Réseaux sociaux seuls
-                    </th>
-                    <th scope="col" className="bg-violet-soft p-4 text-center font-semibold text-violet">
-                      Misstice
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {comparisonRows.map((label, i) => (
-                    <tr key={label} className={i % 2 === 0 ? "bg-white" : "bg-cream/50"}>
-                      <th scope="row" className="p-4 text-left font-medium text-plum">
-                        {label}
-                      </th>
-                      <td className="p-4 text-center text-slate">
-                        <X size={18} className="mx-auto" aria-label="Non" />
-                      </td>
-                      <td className="bg-violet-soft/40 p-4 text-center text-violet">
-                        <Check size={18} className="mx-auto" aria-label="Oui" />
-                      </td>
-                    </tr>
-                  ))}
-                  <tr className="bg-cream/50">
-                    <th scope="row" className="p-4 text-left font-medium text-plum">
-                      Coût
-                    </th>
-                    <td className="p-4 text-center text-slate">Gratuit</td>
-                    <td className="bg-violet-soft/40 p-4 text-center text-violet">
-                      Gratuit (Pack Pro en option)
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p className="mx-auto mt-6 max-w-2xl text-center text-sm leading-relaxed text-slate">
-              Pas d&apos;abonnement obligatoire. Misstice ne prend une
-              commission que lorsqu&apos;un client réserve et paie via la
-              plateforme.
-            </p>
-          </div>
-        </section>
-
-        {/* ── Bloc : Tarifs, Gratuit ou Pack Pro — les cartes portent
-             directement la liste complète de ce qui est inclus. ── */}
-        <section className="bg-cream py-14">
+        {/* ── Bloc 3 : Tarifs — fusion de "Pourquoi Misstice", "Tarifs" et
+             "Paiement" : 4 avantages courts, cartes Gratuit/Pack Pro, puis
+             un paragraphe paiement/commission/acompte en H3 discret. ── */}
+        <section id="fonctionnalites" className="scroll-mt-24 bg-cream py-8">
           <div className="mx-auto max-w-content px-page">
             <h2 className="text-center font-display text-2xl font-semibold tracking-tight text-plum sm:text-3xl">
               Tarifs : Gratuit ou Pack Pro
             </h2>
-            <div className="mx-auto mt-8 grid max-w-3xl gap-5 sm:grid-cols-2">
+            <ul className="mx-auto mt-5 flex max-w-3xl flex-wrap justify-center gap-x-5 gap-y-2">
+              {advantages.map((a) => (
+                <li key={a} className="flex items-center gap-1.5 text-sm font-medium text-plum">
+                  <Check size={15} className="shrink-0 text-violet" />
+                  {a}
+                </li>
+              ))}
+            </ul>
+            <div className="mx-auto mt-6 grid max-w-3xl items-start gap-5 sm:grid-cols-2">
               <div className="rounded-3xl border border-black/5 bg-white p-7">
                 <p className="font-display text-lg font-semibold text-plum">Gratuit</p>
                 <p className="mt-1 text-sm text-slate">Pour toujours</p>
@@ -366,23 +305,17 @@ export default async function DevenirPrestatairePage() {
                 )}
               </div>
             </div>
-          </div>
-        </section>
 
-        {/* ── Bloc : Paiement, commission et acompte ── */}
-        <section className="bg-white py-14">
-          <div className="mx-auto max-w-content px-page">
-            <h2 className="text-center font-display text-2xl font-semibold tracking-tight text-plum sm:text-3xl">
+            <h3 className="mx-auto mt-8 max-w-2xl text-center text-xs font-semibold uppercase tracking-[0.08em] text-slate">
               Paiement, commission et acompte
-            </h2>
-            <p className="mx-auto mt-6 max-w-2xl text-center text-sm leading-relaxed text-slate">
+            </h3>
+            <p className="mx-auto mt-2 max-w-2xl text-center text-sm leading-relaxed text-slate">
               Misstice prélève une commission de 15 % uniquement sur les
-              réservations payées via la plateforme. Le paiement du client est
-              conservé sur un compte séquestre, puis versé automatiquement
-              72h après l&apos;événement. Vous pouvez aussi demander un
-              acompte à la réservation (jusqu&apos;à 50 % de votre part) —
-              plus de détails dans la FAQ ci-dessous. Les conditions
-              complètes sont dans nos{" "}
+              réservations payées via la plateforme, versée automatiquement
+              72h après l&apos;événement (séquestre Stripe). Vous pouvez
+              aussi demander un acompte à la réservation (jusqu&apos;à 50 %
+              de votre part) — détails dans la FAQ. Conditions complètes
+              dans nos{" "}
               <Link
                 href="/cgu#annulation"
                 className="font-semibold text-violet hover:text-violet-dark"
@@ -394,15 +327,15 @@ export default async function DevenirPrestatairePage() {
           </div>
         </section>
 
-        {/* ── Bloc : FAQ + CTA final, côte à côte sur ordinateur pour
-             éviter un scroll en plus (ils s'empilent sur mobile). ── */}
-        <section className="mx-auto max-w-content px-page py-14">
+        {/* ── Bloc 4 : FAQ + CTA final, côte à côte sur ordinateur ; le CTA
+             reste visible (sticky) pendant que la FAQ défile. ── */}
+        <section className="mx-auto max-w-content px-page py-8">
           <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
             <div>
               <h2 className="text-center font-display text-2xl font-semibold tracking-tight text-plum sm:text-3xl lg:text-left">
                 Questions fréquentes des prestataires
               </h2>
-              <div className="mt-8 space-y-3">
+              <div className="mt-6 space-y-3">
                 {faqs.map((f) => (
                   <details
                     key={f.q}
@@ -431,17 +364,22 @@ export default async function DevenirPrestatairePage() {
               </p>
             </div>
 
-            <div className="rounded-[32px] bg-gradient-premium p-8 text-center sm:p-12">
-              <h2 className="font-display text-2xl font-semibold text-cream sm:text-3xl">
-                Prêt à développer votre activité ?
-              </h2>
-              <div className="mt-6">
-                <Link
-                  href={CTA_HREF}
-                  className="inline-flex items-center justify-center rounded-full bg-cream px-8 py-4 text-base font-semibold text-violet shadow-lg transition-all hover:brightness-95"
-                >
-                  Créer mon profil prestataire
-                </Link>
+            {/* Conteneur étiré à la hauteur de la colonne FAQ (malgré le
+                items-start de la grille) : c'est cette hauteur qui donne au
+                sticky de son enfant la place de "coller" pendant le scroll. */}
+            <div className="lg:self-stretch">
+              <div className="rounded-[32px] bg-gradient-premium p-8 text-center sm:p-12 lg:sticky lg:top-[100px]">
+                <h2 className="font-display text-2xl font-semibold text-cream sm:text-3xl">
+                  Prêt à développer votre activité ?
+                </h2>
+                <div className="mt-6">
+                  <Link
+                    href={CTA_HREF}
+                    className="inline-flex items-center justify-center rounded-full bg-cream px-8 py-4 text-base font-semibold text-violet shadow-lg transition-all hover:brightness-95"
+                  >
+                    Créer mon profil prestataire
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
