@@ -53,7 +53,15 @@ function Wheel({
             <div className="absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2">
               <div className="ev-carousel-counter">
                 <div style={{ transform: `rotate(${-angle}deg)` }}>
-                  <img src={src} alt="" className={imgClassName} />
+                  <img
+                    src={src}
+                    alt=""
+                    width={360}
+                    height={640}
+                    loading="lazy"
+                    decoding="async"
+                    className={imgClassName}
+                  />
                 </div>
               </div>
             </div>
@@ -88,6 +96,10 @@ export default function CircularCarousel({
                 key={`${src}-${i}`}
                 src={src}
                 alt=""
+                width={360}
+                height={640}
+                loading="lazy"
+                decoding="async"
                 className="h-48 w-auto shrink-0 object-contain drop-shadow-[0_14px_24px_rgba(30,18,64,0.25)]"
               />
             ))}
@@ -125,6 +137,10 @@ export default function CircularCarousel({
               key={`${src}-${i}`}
               src={src}
               alt=""
+              width={360}
+              height={640}
+              loading="lazy"
+              decoding="async"
               className="h-56 w-auto shrink-0 object-contain drop-shadow-[0_14px_24px_rgba(30,18,64,0.25)]"
             />
           ))}

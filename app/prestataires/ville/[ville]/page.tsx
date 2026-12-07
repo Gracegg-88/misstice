@@ -162,6 +162,13 @@ export default async function VillePage({ params }: { params: { ville: string } 
               <ComingSoon cityName={city.slug} cityLabel={`à ${city.name}`} />
             </div>
           )}
+
+          <p className="mt-10 border-t border-black/5 pt-6 text-center text-sm text-slate">
+            Vous êtes prestataire événementiel à {city.name}&nbsp;?{" "}
+            <a href="/devenir-prestataire" className="font-semibold text-violet hover:text-violet-dark">
+              Créez votre page gratuite
+            </a>
+          </p>
         </section>
       </main>
       <Footer />
