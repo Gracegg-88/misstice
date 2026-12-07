@@ -260,8 +260,8 @@ export default async function DevenirPrestatairePage() {
                 </li>
               ))}
             </ul>
-            <div className="mx-auto mt-6 grid max-w-3xl items-start gap-5 sm:grid-cols-2">
-              <div className="rounded-3xl border border-black/5 bg-white p-7">
+            <div className="mx-auto mt-6 grid max-w-3xl gap-5 sm:grid-cols-2">
+              <div className="flex flex-col rounded-3xl border border-black/5 bg-white p-7">
                 <p className="font-display text-lg font-semibold text-plum">Gratuit</p>
                 <p className="mt-1 text-sm text-slate">Pour toujours</p>
                 <p className="mt-4 font-display text-3xl font-semibold text-plum">0 €</p>
@@ -272,8 +272,14 @@ export default async function DevenirPrestatairePage() {
                   <li>Carte de visite digitale</li>
                   <li>Signature professionnelle</li>
                 </ul>
+                <Link
+                  href={CTA_HREF}
+                  className="mt-auto flex min-h-[40px] items-center justify-center rounded-xl border border-violet px-3 py-2 text-center text-xs font-semibold text-violet transition-colors hover:bg-violet-soft"
+                >
+                  Créer ma page gratuite
+                </Link>
               </div>
-              <div className="relative rounded-3xl border-2 border-violet bg-white p-7">
+              <div className="relative flex flex-col rounded-3xl border-2 border-violet bg-white p-7">
                 <span className="absolute -top-3 left-7 rounded-full bg-violet px-3 py-1 text-xs font-semibold text-white">
                   Recommandé
                 </span>
@@ -293,37 +299,18 @@ export default async function DevenirPrestatairePage() {
                   <li>Mise en avant</li>
                 </ul>
                 {slotsRemaining > 0 ? (
-                  <p className="mt-5 rounded-xl bg-gold-soft px-3 py-2 text-center text-xs font-semibold text-gold-dark">
+                  <p className="mt-auto flex min-h-[40px] items-center justify-center rounded-xl bg-gold-soft px-3 py-2 text-center text-xs font-semibold text-gold-dark">
                     ✦ Offert {pilotDurationMonths} mois aux membres pilotes —
                     plus que {slotsRemaining} place
                     {slotsRemaining > 1 ? "s" : ""}
                   </p>
                 ) : (
-                  <p className="mt-5 rounded-xl bg-violet-soft px-3 py-2 text-center text-xs font-semibold text-violet">
+                  <p className="mt-auto flex min-h-[40px] items-center justify-center rounded-xl bg-violet-soft px-3 py-2 text-center text-xs font-semibold text-violet">
                     Programme pilote complet
                   </p>
                 )}
               </div>
             </div>
-
-            <h3 className="mx-auto mt-8 max-w-2xl text-center text-xs font-semibold uppercase tracking-[0.08em] text-slate">
-              Paiement, commission et acompte
-            </h3>
-            <p className="mx-auto mt-2 max-w-2xl text-center text-sm leading-relaxed text-slate">
-              Misstice prélève une commission de 15 % uniquement sur les
-              réservations payées via la plateforme, versée automatiquement
-              72h après l&apos;événement (séquestre Stripe). Vous pouvez
-              aussi demander un acompte à la réservation (jusqu&apos;à 50 %
-              de votre part) — détails dans la FAQ. Conditions complètes
-              dans nos{" "}
-              <Link
-                href="/cgu#annulation"
-                className="font-semibold text-violet hover:text-violet-dark"
-              >
-                CGU (paiement, séquestre et litiges)
-              </Link>
-              .
-            </p>
           </div>
         </section>
 
@@ -366,9 +353,10 @@ export default async function DevenirPrestatairePage() {
 
             {/* Conteneur étiré à la hauteur de la colonne FAQ (malgré le
                 items-start de la grille) : c'est cette hauteur qui donne au
-                sticky de son enfant la place de "coller" pendant le scroll. */}
-            <div className="lg:self-stretch">
-              <div className="rounded-[32px] bg-gradient-premium p-8 text-center sm:p-12 lg:sticky lg:top-[100px]">
+                sticky de son enfant la place de "coller" pendant le scroll.
+                Ordre inversé sur mobile (FAQ → Paiement → CTA) via order. */}
+            <div className="flex flex-col gap-5 lg:self-stretch">
+              <div className="order-2 rounded-[32px] bg-gradient-premium p-9 text-center sm:p-16 lg:order-1 lg:sticky lg:top-[100px]">
                 <h2 className="font-display text-2xl font-semibold text-cream sm:text-3xl">
                   Prêt à développer votre activité ?
                 </h2>
@@ -380,6 +368,27 @@ export default async function DevenirPrestatairePage() {
                     Créer mon profil prestataire
                   </Link>
                 </div>
+              </div>
+
+              <div className="order-1 rounded-[32px] bg-lavender-soft p-7 text-center sm:p-12 lg:order-2">
+                <h3 className="font-display text-base font-semibold text-plum">
+                  Paiement, commission et acompte
+                </h3>
+                <p className="mx-auto mt-2 text-sm leading-relaxed text-slate">
+                  Misstice prélève une commission de 15 % uniquement sur les
+                  réservations payées via la plateforme, versée
+                  automatiquement 72h après l&apos;événement (séquestre
+                  Stripe). Vous pouvez aussi demander un acompte à la
+                  réservation (jusqu&apos;à 50 % de votre part) — détails
+                  dans la FAQ. Conditions complètes dans nos{" "}
+                  <Link
+                    href="/cgu#annulation"
+                    className="font-semibold text-violet hover:text-violet-dark"
+                  >
+                    CGU (paiement, séquestre et litiges)
+                  </Link>
+                  .
+                </p>
               </div>
             </div>
           </div>
