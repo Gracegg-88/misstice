@@ -21,6 +21,10 @@ type Row = {
   payouts_enabled: boolean | null;
   retire_le: string | null;
   reviewed_at: string | null;
+  created_at: string;
+  // Colonne ajoutée par supabase/vendors-updated-at.sql ; absente tant que
+  // ce script n'a pas été lancé (repli sur created_at).
+  updated_at?: string | null;
   response_hours: number;
   response_rate: number;
   languages: string[] | null;
@@ -56,6 +60,7 @@ function map(r: Row): Vendor {
     googlePlaceId: r.google_place_status === "valide" ? r.google_place_id ?? null : null,
     payoutsEnabled: Boolean(r.payouts_enabled),
     retired: Boolean(r.retire_le),
+    updatedAt: r.updated_at ?? r.created_at ?? null,
     isNew: !r.reviewed_at,
     responseHours: r.response_hours,
     responseRate: r.response_rate,
@@ -67,7 +72,8 @@ function map(r: Row): Vendor {
     img: r.image ?? "",
     userId: r.user_id ?? null,
     claimStatus: r.claim_status,
-    siret: r.siret ?? null,
+    // Jamais le n° SIRET lui-même : l'objet Vendor part aussi au navigateur.
+    hasSiret: !!r.siret?.trim(),
     moods: r.moods ?? [],
     energies: r.energies ?? [],
     lights: r.lights ?? [],
@@ -345,22 +351,24 @@ export async function getVendor(id: string): Promise<Vendor | null> {
   if (row.user_id) {
     const { data: vp } = await supabase
       .from("vendor_profiles")
-      .select(
-        "about, theme_id, cover_shape, cover_gradient, cover_is_illustration, cover_illustration_url, button_config, founding_member, pilot_member, pilot_pack_pro_until"
-      )
+      // select("*") : tolère une base où les colonnes optionnelles (theme_id…)
+      // n'existent pas encore — une colonne absente ferait échouer la requête
+      // et la description ne s'afficherait plus.
+      .select("*")
       .eq("id", row.user_id)
       .maybeSingle();
     const p = vp as {
-      about: string | null;
-      theme_id: string | null;
-      cover_shape: string | null;
-      cover_gradient: string | null;
-      cover_is_illustration: boolean | null;
-      cover_illustration_url: string | null;
-      button_config: string[] | null;
-      founding_member: boolean;
-      pilot_member: boolean;
-      pilot_pack_pro_until: string | null;
+      about?: string | null;
+      theme_id?: string | null;
+      cover_shape?: string | null;
+      cover_gradient?: string | null;
+      cover_is_illustration?: boolean | null;
+      cover_illustration_url?: string | null;
+      button_config?: string[] | null;
+      founding_member?: boolean;
+      pilot_member?: boolean;
+      pilot_pack_pro_until?: string | null;
+      afficher_anciennete?: boolean | null;
     } | null;
     vendor.about = p?.about ?? null;
     vendor.themeId = p?.theme_id ?? undefined;
@@ -369,9 +377,9 @@ export async function getVendor(id: string): Promise<Vendor | null> {
     // censé les refuser (défense en profondeur, voir Complément 4).
     const hasAccess = p
       ? isPilotPackProActive({
-          foundingMember: p.founding_member,
-          pilotMember: p.pilot_member,
-          pilotPackProUntil: p.pilot_pack_pro_until,
+          foundingMember: p.founding_member ?? false,
+          pilotMember: p.pilot_member ?? false,
+          pilotPackProUntil: p.pilot_pack_pro_until ?? null,
         })
       : false;
     vendor.coverShape = hasAccess ? p?.cover_shape ?? undefined : "droite";
@@ -383,6 +391,17 @@ export async function getVendor(id: string): Promise<Vendor | null> {
       ? p?.cover_illustration_url ?? null
       : null;
     vendor.buttonConfig = p?.button_config ?? undefined;
+    // Ancienneté : jamais affichée sur une fiche non réclamée, ni sans
+    // l'accord du prestataire (la politique RLS applique la même règle).
+    if (row.claim_status === "reclamee" && p?.afficher_anciennete) {
+      const { data: ci } = await supabase
+        .from("vendor_company_info")
+        .select("date_creation")
+        .eq("vendor_id", row.id)
+        .maybeSingle();
+      const d = (ci as { date_creation: string | null } | null)?.date_creation;
+      if (d) vendor.foundedYear = new Date(d).getFullYear();
+    }
   }
 
   return vendor;

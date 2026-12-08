@@ -231,7 +231,7 @@ export default function VendorProfile({
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={vendor.img}
-                    alt={vendor.name}
+                    alt={`${vendor.name}, ${vendor.category.toLowerCase()}${vendor.city ? ` à ${vendor.city}` : ""}`}
                     className="h-20 w-20 shrink-0 rounded-3xl object-cover shadow-md sm:h-24 sm:w-24"
                   />
                 ) : (
@@ -264,6 +264,10 @@ export default function VendorProfile({
                       <MapPin size={14} />
                       {vendor.city}
                     </span>
+                    {/* Ancienneté (Sirene) : fiche réclamée + accord du prestataire. */}
+                    {vendor.foundedYear && (
+                      <span className="text-[var(--v-text)]">Entreprise créée en {vendor.foundedYear}</span>
+                    )}
                     {/* Badges statut : fond opaque clair, pour rester lisibles
                         quel que soit le thème de la page. */}
                     {vendor.verified && vendor.userId && (
@@ -351,7 +355,7 @@ export default function VendorProfile({
               {vendor.claimStatus === "non_reclamee" && (
                 <p className="mt-3 text-sm text-[var(--v-muted)]">
                   Cette entreprise est la vôtre ?{" "}
-                  <a href="/devenir-prestataire" className="font-semibold text-[var(--v-heading)] underline decoration-[var(--v-heading)]/40 underline-offset-2 hover:opacity-80">
+                  <a href={`/creer?type=pro&reclamer=${vendor.id}`} className="font-semibold text-[var(--v-heading)] underline decoration-[var(--v-heading)]/40 underline-offset-2 hover:opacity-80">
                     Réclamez-la
                   </a>
                 </p>
@@ -577,7 +581,7 @@ export default function VendorProfile({
                             // eslint-disable-next-line @next/next/no-img-element
                             <img
                               src={url}
-                              alt={`Réalisation ${i + 1}`}
+                              alt={`Réalisation ${i + 1} de ${vendor.name} (${vendor.category.toLowerCase()})`}
                               className="aspect-[4/3] w-full object-cover"
                             />
                           )}
@@ -737,7 +741,7 @@ export default function VendorProfile({
           <div className="flex flex-col gap-2 border-t border-black/5 pt-6 text-xs text-[var(--v-muted)] sm:flex-row sm:items-center sm:justify-between">
             <p>
               Vous êtes ce professionnel ?{" "}
-              <a href="/devenir-prestataire" className="font-semibold text-[var(--v-heading)] underline decoration-[var(--v-heading)]/40 underline-offset-2 hover:opacity-80">
+              <a href={`/creer?type=pro&reclamer=${vendor.id}`} className="font-semibold text-[var(--v-heading)] underline decoration-[var(--v-heading)]/40 underline-offset-2 hover:opacity-80">
                 Réclamez votre fiche
               </a>
             </p>
@@ -794,7 +798,7 @@ export default function VendorProfile({
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={photos[lightbox]}
-                alt="Réalisation"
+                alt={`Réalisation ${lightbox + 1} de ${vendor.name} (${vendor.category.toLowerCase()})`}
                 className="max-h-[85vh] w-full max-w-3xl rounded-3xl object-contain"
               />
             )
@@ -1067,7 +1071,7 @@ function UnclaimedContactNotice({ vendor, onDone }: { vendor: Vendor; onDone: ()
       </p>
       {unclaimed && (
         <a
-          href="/devenir-prestataire"
+          href={`/creer?type=pro&reclamer=${vendor.id}`}
           className="mt-5 block w-full rounded-xl bg-violet px-5 py-3 text-sm font-semibold text-white hover:bg-violet-dark"
         >
           Cette entreprise est la vôtre ? Réclamez-la

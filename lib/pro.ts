@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
+import { DEFAULT_THEME_ID } from "@/lib/themes";
 import type {
   ProVendor,
   Quote,
@@ -64,9 +65,9 @@ export async function getMyVendor(): Promise<ProVendor | null> {
 
   const { data: vp } = await supabase
     .from("vendor_profiles")
-    .select(
-      "id, company, category, city, about, deposit_percent, theme_id, founding_member, pilot_member, pilot_pack_pro_until, slug, cover_shape, cover_gradient, cover_is_illustration, cover_illustration_url, button_config"
-    )
+    // select("*") : tolère l'absence des colonnes du programme pilote
+    // (supabase/pilot-founding-members.sql) au lieu de faire échouer la requête.
+    .select("*")
     .eq("id", user.id)
     .maybeSingle();
   if (!vp) return null;
@@ -74,7 +75,7 @@ export async function getMyVendor(): Promise<ProVendor | null> {
   const { data: v } = await supabase
     .from("vendors")
     .select(
-      "id, tagline, price_from, image, verified, rating, reviews, moods, energies, lights, palettes, atmospheres, music_styles"
+      "id, tagline, price_from, image, verified, rating, reviews, moods, energies, lights, palettes, atmospheres, music_styles, claim_status"
     )
     .eq("user_id", user.id)
     .maybeSingle();
@@ -94,6 +95,7 @@ export async function getMyVendor(): Promise<ProVendor | null> {
         palettes: string[] | null;
         atmospheres: string[] | null;
         music_styles: string[] | null;
+        claim_status: string | null;
       }
     | null;
 
@@ -104,17 +106,30 @@ export async function getMyVendor(): Promise<ProVendor | null> {
     city: string | null;
     about: string | null;
     deposit_percent: number | null;
-    theme_id: string;
-    founding_member: boolean;
-    pilot_member: boolean;
-    pilot_pack_pro_until: string | null;
-    slug: string | null;
-    cover_shape: string;
-    cover_gradient: string;
-    cover_is_illustration: boolean;
-    cover_illustration_url: string | null;
-    button_config: string[];
+    theme_id?: string | null;
+    founding_member?: boolean | null;
+    pilot_member?: boolean | null;
+    pilot_pack_pro_until?: string | null;
+    slug?: string | null;
+    cover_shape?: string | null;
+    cover_gradient?: string | null;
+    cover_is_illustration?: boolean | null;
+    cover_illustration_url?: string | null;
+    button_config?: string[] | null;
+    afficher_anciennete?: boolean | null;
   };
+
+  // Date de création (Sirene) de la fiche, si connue. Table absente ou
+  // aucune ligne : null.
+  let dateCreation: string | null = null;
+  if (vv?.id) {
+    const { data: ci } = await supabase
+      .from("vendor_company_info")
+      .select("date_creation")
+      .eq("vendor_id", vv.id)
+      .maybeSingle();
+    dateCreation = (ci as { date_creation: string | null } | null)?.date_creation ?? null;
+  }
 
   return {
     profileId: user.id,
@@ -124,16 +139,19 @@ export async function getMyVendor(): Promise<ProVendor | null> {
     city: p.city,
     about: p.about,
     depositPercent: p.deposit_percent == null ? null : Number(p.deposit_percent),
-    themeId: p.theme_id,
-    foundingMember: p.founding_member,
-    pilotMember: p.pilot_member,
-    pilotPackProUntil: p.pilot_pack_pro_until,
-    slug: p.slug,
-    coverShape: p.cover_shape,
-    coverGradient: p.cover_gradient,
-    coverIsIllustration: p.cover_is_illustration,
-    coverIllustrationUrl: p.cover_illustration_url,
-    buttonConfig: p.button_config,
+    themeId: p.theme_id ?? DEFAULT_THEME_ID,
+    foundingMember: p.founding_member ?? false,
+    pilotMember: p.pilot_member ?? false,
+    pilotPackProUntil: p.pilot_pack_pro_until ?? null,
+    slug: p.slug ?? null,
+    coverShape: p.cover_shape ?? "droite",
+    coverGradient: p.cover_gradient ?? "aucun",
+    coverIsIllustration: p.cover_is_illustration ?? false,
+    coverIllustrationUrl: p.cover_illustration_url ?? null,
+    buttonConfig: p.button_config ?? ["devis", "message", "disponibilites", "composer"],
+    dateCreation,
+    claimed: vv?.claim_status === "reclamee",
+    afficherAnciennete: p.afficher_anciennete ?? false,
     tagline: vv?.tagline ?? null,
     priceFrom: vv?.price_from ?? null,
     image: vv?.image ?? null,
