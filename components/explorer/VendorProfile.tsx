@@ -750,6 +750,22 @@ export default function VendorProfile({
         </div>
       )}
 
+      {/* Petit encart "devenir prestataire", sur les fiches déjà membres
+          (le cas non réclamé a déjà son propre appel à l'action ci-dessus). */}
+      {vendor.claimStatus !== "non_reclamee" && (
+        <div className="mx-auto max-w-content px-page pt-10">
+          <p className="border-t border-black/5 pt-6 text-center text-xs text-[var(--v-muted)]">
+            Vous êtes prestataire ?{" "}
+            <a
+              href="/devenir-prestataire"
+              className="font-semibold text-[var(--v-heading)] underline decoration-[var(--v-heading)]/40 underline-offset-2 hover:opacity-80"
+            >
+              Créez votre page gratuite
+            </a>
+          </p>
+        </div>
+      )}
+
       <div className="h-16" />
 
       {/* ── Lightbox book ── */}

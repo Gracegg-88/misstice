@@ -12,12 +12,18 @@ export default function BecomeVendorCallout({
   signupHref,
   signupLabel = "Devenir prestataire",
   ctaLabel = "Réserver un appel",
+  seoHref,
+  seoLabel,
 }: {
   headline: string;
   body: string;
   signupHref?: string;
   signupLabel?: string;
   ctaLabel?: string;
+  /** Lien secondaire, discret, vers la page de présentation (SEO) — ex.
+   *  "/devenir-prestataire" avec une ancre riche en mots-clés. */
+  seoHref?: string;
+  seoLabel?: string;
 }) {
   return (
     <section className="mx-auto max-w-content px-page py-6">
@@ -51,6 +57,16 @@ export default function BecomeVendorCallout({
               }
             />
           </div>
+          {seoHref && (
+            <p className="mt-4 text-sm">
+              <a
+                href={seoHref}
+                className="font-semibold text-violet underline decoration-violet/30 underline-offset-4 hover:text-violet-dark"
+              >
+                {seoLabel}
+              </a>
+            </p>
+          )}
         </div>
       </Reveal>
     </section>

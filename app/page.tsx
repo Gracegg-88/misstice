@@ -58,6 +58,8 @@ export default async function Home() {
           body="Pas besoin d’être un grand nom de l’événementiel : si vous accompagnez des mariages, anniversaires, baptêmes ou galas à taille humaine, vous avez votre place sur Misstice."
           signupHref="/creer?type=pro"
           ctaLabel="Discutons de votre activité"
+          seoHref="/devenir-prestataire"
+          seoLabel="Vous êtes prestataire événementiel ? Créez votre page"
         />
         <FinalCTA />
       </main>
