@@ -172,6 +172,13 @@ export default async function VillePage({ params }: { params: { ville: string } 
             title={nearbyHubs.length ? `Autres villes de la région ${city.region}` : "Prestataires dans d'autres villes"}
             links={[...regionLink, ...otherHubs]}
           />
+
+          <p className="mt-10 border-t border-black/5 pt-6 text-center text-sm text-slate">
+            Vous êtes prestataire événementiel à {city.name}&nbsp;?{" "}
+            <a href="/devenir-prestataire" className="font-semibold text-violet hover:text-violet-dark">
+              Créez votre page gratuite
+            </a>
+          </p>
         </section>
       </main>
       <Footer />

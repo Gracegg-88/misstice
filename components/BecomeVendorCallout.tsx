@@ -12,12 +12,18 @@ export default function BecomeVendorCallout({
   signupHref,
   signupLabel = "Devenir prestataire",
   ctaLabel = "Réserver un appel",
+  seoHref,
+  seoLabel,
 }: {
   headline: string;
   body: string;
   signupHref?: string;
   signupLabel?: string;
   ctaLabel?: string;
+  /** Lien secondaire, discret, vers la page de présentation (SEO) — ex.
+   *  "/devenir-prestataire" avec une ancre riche en mots-clés. */
+  seoHref?: string;
+  seoLabel?: string;
 }) {
   return (
     <section className="mx-auto max-w-content px-page py-6">
@@ -36,7 +42,7 @@ export default function BecomeVendorCallout({
             {signupHref && (
               <a
                 href={signupHref}
-                className="ev-cta inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3.5 text-sm font-semibold text-cream shadow-lg shadow-violet/25"
+                className="ev-cta inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-cream shadow-lg shadow-violet/25"
               >
                 <Users size={17} />
                 {signupLabel}
@@ -47,10 +53,20 @@ export default function BecomeVendorCallout({
               className={
                 signupHref
                   ? "inline-flex items-center justify-center gap-2 px-3 py-3.5 text-sm font-semibold text-plum underline decoration-violet/40 decoration-2 underline-offset-8 transition-colors hover:text-violet"
-                  : "ev-cta inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3.5 text-sm font-semibold text-cream shadow-lg shadow-violet/25"
+                  : "ev-cta inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-cream shadow-lg shadow-violet/25"
               }
             />
           </div>
+          {seoHref && (
+            <p className="mt-4 text-sm">
+              <a
+                href={seoHref}
+                className="font-semibold text-violet underline decoration-violet/30 underline-offset-4 hover:text-violet-dark"
+              >
+                {seoLabel}
+              </a>
+            </p>
+          )}
         </div>
       </Reveal>
     </section>

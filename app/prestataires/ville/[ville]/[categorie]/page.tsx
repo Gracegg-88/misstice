@@ -242,6 +242,13 @@ export default async function VilleCategoriePage({
               {hubLink ? ` (${hubLink.listedCount})` : ""}
             </a>
           </p>
+
+          <p className="mt-6 border-t border-black/5 pt-6 text-center text-sm text-slate">
+            Vous êtes {categoryLabel.toLowerCase()} à {city.name}&nbsp;?{" "}
+            <a href="/devenir-prestataire" className="font-semibold text-violet hover:text-violet-dark">
+              Créez votre page gratuite
+            </a>
+          </p>
         </section>
       </main>
       <Footer />

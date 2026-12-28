@@ -1,47 +1,85 @@
 /**
- * Carnet de Confiance — hero court de Misstice.
- * L’information essentielle est accessible sans scroll ; les CTA gardent les routes réelles de création organisateur et prestataire.
+ * Hero accueil — nouveau style du site (Complément 2, révisé) : fond
+ * améthyste plein, titre énorme avec un mot mis en valeur. Ordinateur :
+ * colonnes photo de part et d'autre du titre, qui défilent lentement.
+ * Mobile : bande de cartes en éventail sous le titre (glisse au doigt).
  */
 import { ArrowDownRight, CheckCircle2, Users } from "lucide-react";
+import FanCards from "@/components/FanCards";
+import HeroSideColumn from "@/components/HeroSideColumn";
+import Reveal from "@/components/Reveal";
+
+const LEFT_IMAGES = ["/wedding-crowd.jpg", "/traiteur.png", "/salle.png"];
+const RIGHT_IMAGES = ["/dj.png", "/photographe.png", "/decoration.png"];
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-cream pb-8 pt-7 sm:pb-10 sm:pt-10 lg:flex lg:min-h-[85vh] lg:items-center lg:py-12">
-      <div className="relative mx-auto grid w-full max-w-content px-page gap-8 lg:grid-cols-[1.15fr_.85fr] lg:items-stretch lg:gap-12">
-        <div className="flex flex-col justify-center lg:py-6">
-          <p className="mb-5 eyebrow text-plum/70">Les moments qui comptent, bien entourés</p>
-          <h1 className="font-display text-hero font-medium text-plum">
-            Votre fête commence par une <em className="font-normal text-violet">décision</em> simple.
-          </h1>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-slate sm:text-[17px]">
-            Misstice réunit votre projet, vos proches et des prestataires vérifiés pour comparer les devis et préparer chaque moment à votre rythme.
-          </p>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <a href="/creer" className="inline-flex min-h-14 items-center justify-center gap-2 bg-violet px-6 py-3 text-base font-semibold text-white transition-transform duration-200 hover:-translate-y-0.5">
-              Créer mon événement <ArrowDownRight size={19} />
-            </a>
-            <a href="/creer?type=pro" className="inline-flex min-h-14 items-center justify-center gap-2 px-2 py-3 text-base font-semibold text-plum underline decoration-violet/40 decoration-2 underline-offset-8 transition-colors duration-200 hover:text-violet">
-              Je suis prestataire <Users size={18} />
-            </a>
+    <section className="relative overflow-hidden bg-ink py-16 sm:py-20 lg:py-24">
+      {/* La hauteur des colonnes photo est fixée sur elles-mêmes (jamais sur
+          la grille) : si le texte est plus court qu'elles, la ligne grandit
+          pour les accueillir sans jamais rogner le titre. */}
+      <div className="relative mx-auto grid max-w-content items-stretch gap-6 px-page lg:grid-cols-[1fr_minmax(0,2fr)_1fr]">
+        <div className="hidden lg:block lg:h-[720px]">
+          <HeroSideColumn images={LEFT_IMAGES} direction="up" />
+        </div>
+
+        <div className="flex flex-col justify-center text-center">
+          <Reveal>
+            <p className="eyebrow text-lavender">
+              Les moments qui comptent, bien entourés
+            </p>
+          </Reveal>
+          <Reveal delay={60}>
+            <h1 className="mx-auto mt-4 max-w-3xl font-hero text-hero font-bold text-cream">
+              Votre fête commence par une{" "}
+              <span className="inline-block rounded-2xl bg-gold px-3 py-0.5 text-ink">
+                décision
+              </span>{" "}
+              simple.
+            </h1>
+          </Reveal>
+          <Reveal delay={120}>
+            <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-cream/80 sm:text-[17px]">
+              Misstice réunit votre projet, vos proches et des prestataires
+              vérifiés pour comparer les devis et préparer chaque moment à
+              votre rythme.
+            </p>
+          </Reveal>
+          <Reveal delay={180} variant="scale">
+            <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+              <a
+                href="/creer"
+                className="ev-cta inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-violet px-7 py-3.5 text-base font-semibold text-white"
+              >
+                Créer mon événement <ArrowDownRight size={19} />
+              </a>
+              <a
+                href="/creer?type=pro"
+                className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full border border-cream/20 px-7 py-3.5 text-base font-semibold text-cream transition-colors hover:bg-cream/10"
+              >
+                Je suis prestataire <Users size={18} />
+              </a>
+            </div>
+          </Reveal>
+
+          <div className="relative mt-9 lg:hidden">
+            <FanCards />
           </div>
-          <div className="mt-5 grid gap-3 pt-2 sm:grid-cols-2">
-            <span className="flex items-start gap-2 text-sm leading-relaxed text-slate"><CheckCircle2 size={17} className="mt-0.5 shrink-0 text-violet" /> Devis gratuit, sans engagement.</span>
-            <span className="flex items-start gap-2 text-sm leading-relaxed text-slate"><CheckCircle2 size={17} className="mt-0.5 shrink-0 text-violet" /> Coordonnées protégées jusqu’à votre accord.</span>
+
+          <div className="relative mx-auto mt-9 flex max-w-content flex-wrap justify-center gap-x-6 gap-y-2 text-center text-sm text-cream/80">
+            <span className="inline-flex items-center gap-2">
+              <CheckCircle2 size={16} className="text-gold" /> Devis gratuit,
+              sans engagement.
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <CheckCircle2 size={16} className="text-gold" /> Coordonnées
+              protégées jusqu&apos;à votre accord.
+            </span>
           </div>
         </div>
 
-        <div className="relative min-h-[18rem] sm:min-h-[22rem] lg:min-h-[34rem]">
-          <div className="absolute inset-0 overflow-hidden rounded-[2rem] bg-ink shadow-[0_24px_48px_rgba(18,60,51,0.14)] sm:left-7">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/wedding-crowd.jpg" alt="Famille et proches réunis pour célébrer un moment important" className="h-full w-full object-cover object-center opacity-80" />
-            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" />
-            <div className="absolute bottom-6 left-6 right-6 bg-cream/95 p-4 backdrop-blur-sm sm:bottom-8 sm:left-8 sm:right-auto sm:w-72">
-              <p className="eyebrow text-slate">Votre projet</p>
-              <p className="mt-1 font-display text-2xl font-medium leading-tight text-plum">Prêt à prendre forme.</p>
-              <div className="mt-4 h-1 bg-plum/10"><span className="block h-full w-2/5 bg-violet" /></div>
-            </div>
-          </div>
-          <div className="absolute -left-3 top-12 grid h-24 w-24 place-items-center rounded-full bg-garnet text-center font-display text-lg font-medium leading-none text-plum sm:-left-4 lg:-left-6 lg:top-16 lg:h-32 lg:w-32 lg:text-2xl">à votre<br />rythme</div>
+        <div className="hidden lg:block lg:h-[720px]">
+          <HeroSideColumn images={RIGHT_IMAGES} direction="down" />
         </div>
       </div>
     </section>

@@ -30,6 +30,14 @@ export type Vendor = {
   /** Année de création (Sirene), seulement si fiche réclamée et accord du prestataire. */
   foundedYear?: number;
   themeId?: string; // thème choisi pour la fiche publique (voir lib/themes.ts)
+  // Couverture (voir lib/cover-options.ts) — forme/dégradé réservés au Pack Pro.
+  coverShape?: string;
+  coverGradient?: string;
+  coverIsIllustration?: boolean;
+  // Photo d'illustration choisie (si coverIsIllustration) — sinon la
+  // couverture retombe sur `img` (photo du prestataire), voir CoverBanner.
+  coverImg?: string | null;
+  buttonConfig?: string[];
   // Ambiance & Vibe (tags renseignés par le prestataire).
   moods: string[];
   energies: string[];

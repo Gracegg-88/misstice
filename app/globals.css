@@ -54,8 +54,11 @@ body {
   text-rendering: optimizeLegibility;
   /* Aucun défilement latéral parasite : un élément trop large ne décale plus
      toute la page (le contenu volontairement large scrolle dans son conteneur
-     overflow-x-auto). */
-  overflow-x: hidden;
+     overflow-x-auto). "clip" et non "hidden" : "hidden" sur un axe force
+     l'autre axe à "auto" (quirk CSS2.1), ce qui casse position:sticky
+     partout sur le site — "clip" évite ce piège tout en bloquant pareil le
+     défilement latéral. */
+  overflow-x: clip;
 }
 img,
 svg,

@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
+import Stats from "@/components/Stats";
 import HomeDirectory from "@/components/HomeDirectory";
 import EventTypes from "@/components/EventTypes";
 import HowItWorks from "@/components/HowItWorks";
@@ -49,9 +50,7 @@ export default async function Home() {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
         <Hero />
-        <div aria-hidden="true" className="mx-auto max-w-content px-page py-2">
-          <div className="h-px w-full bg-gradient-to-r from-transparent via-plum/15 to-transparent" />
-        </div>
+        <Stats />
         <HomeDirectory />
         <EventTypes />
         <CityLinksSection
@@ -64,6 +63,8 @@ export default async function Home() {
           body="Pas besoin d’être un grand nom de l’événementiel : si vous accompagnez des mariages, anniversaires, baptêmes ou galas à taille humaine, vous avez votre place sur Misstice."
           signupHref="/creer?type=pro"
           ctaLabel="Discutons de votre activité"
+          seoHref="/devenir-prestataire"
+          seoLabel="Vous êtes prestataire événementiel ? Créez votre page"
         />
         <FinalCTA />
       </main>

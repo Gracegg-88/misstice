@@ -110,6 +110,12 @@ export async function getMyVendor(): Promise<ProVendor | null> {
     founding_member?: boolean | null;
     pilot_member?: boolean | null;
     pilot_pack_pro_until?: string | null;
+    slug?: string | null;
+    cover_shape?: string | null;
+    cover_gradient?: string | null;
+    cover_is_illustration?: boolean | null;
+    cover_illustration_url?: string | null;
+    button_config?: string[] | null;
     afficher_anciennete?: boolean | null;
   };
 
@@ -137,6 +143,12 @@ export async function getMyVendor(): Promise<ProVendor | null> {
     foundingMember: p.founding_member ?? false,
     pilotMember: p.pilot_member ?? false,
     pilotPackProUntil: p.pilot_pack_pro_until ?? null,
+    slug: p.slug ?? null,
+    coverShape: p.cover_shape ?? "droite",
+    coverGradient: p.cover_gradient ?? "aucun",
+    coverIsIllustration: p.cover_is_illustration ?? false,
+    coverIllustrationUrl: p.cover_illustration_url ?? null,
+    buttonConfig: p.button_config ?? ["devis", "message", "disponibilites", "composer"],
     dateCreation,
     claimed: vv?.claim_status === "reclamee",
     afficherAnciennete: p.afficher_anciennete ?? false,
